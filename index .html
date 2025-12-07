@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOBLOGIX - Formation LaTeX Overleaf & Services de Rédaction Professionnelle | Lomé, Togo</title>
+    <meta name="description" content="Formation LaTeX Overleaf en ligne au Togo. Services de rédaction professionnelle : rapports, CV, mémoires, posters scientifiques. Expertise académique garantie.">
+    <meta name="keywords" content="formation latex togo, overleaf togo, redaction academique, cv professionnel, rapport scientifique, lomé">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap');
+        
+        :root {
+            --primary: #0066CC;
+            --secondary: #FF8C00;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #00D9FF;
+            --success: #00cc66;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* PROMO BANNER */
+        .promo-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1001;
+            animation: slideDown 0.5s ease;
+        }
+        
+        .promo-banner .countdown {
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-left: 1rem;
+        }
+        
+        /* HEADER */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .online-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* MENU MOBILE */
+        .mobile-menu-btn {
+            display: none;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0,102,204,0.95) 0%, rgba(0,64,128,0.95) 100%),
+                        url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920') center/cover;
+            position: relative;
+            margin-top: 120px;
+            padding: 2rem;
+            background-attachment: fixed;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,102,204,0.1) 0%, rgba(0,217,255,0.1) 100%);
+            animation: pulse 8s infinite;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero .highlight {
+            color: var(--secondary);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+        
+        .hero-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+        
+        .hero-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.25);
+        }
+        
+        .hero-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* SECTION COMMUNE */
+        .section {
+            padding: 6rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+        
+        /* A PROPOS */
+        .about {
+            background: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)),
+                        url('https://images.unsplash.com/photo-1544717305-2782549b5136?w=1920') center/cover;
+            background-attachment: fixed;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .about-features {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+        }
+        
+        /* SERVICES */
+        .services {
+            background: linear-gradient(rgba(248,249,250,0.97), rgba(248,249,250,0.97)),
+                        url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1920') center/cover;
+            background-attachment: fixed;
+        }
+        
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg, transparent, rgba(0,102,204,0.05), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .service-card:hover::before {
+            top: -100%;
+            right: -100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-price {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 140, 0, 0.6);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 204, 102, 0.4);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 204, 102, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid currentColor;
+            color: inherit;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* FORMATION SESSIONS */
+        .formation {
+            background: linear-gradient(rgba(255,255,255,0.96), rgba(255,255,255,0.96)),
+                        url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1920') center/cover;
+            background-attachment: fixed;
+        }
+        
+        .sessions-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .session-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .session-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-left-width: 8px;
+        }
+        
+        .session-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .badge-available {
+            background: var(--success);
+            color: white;
+        }
+        
+        .badge-full {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .badge-promo {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .badge-soon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            animation: glow 2s infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+            }
+        }
+        
+        .session-card h4 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .session-info {
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .session-info div {
+            margin: 0.5rem 0;
+        }
+        
+        .session-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin: 1rem 0;
+        }
+        
+        .places-counter {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .places-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        
+        /* PORTFOLIO */
+        .portfolio {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .portfolio-grid {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: #2a2a3e;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+            filter: brightness(0.9);
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.15);
+            filter: brightness(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: all 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+        
+        /* TEMOIGNAGES */
+        .testimonials {
+            background: linear-gradient(rgba(248,249,250,0.95), rgba(248,249,250,0.95)),
+                        url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920') center/cover;
+            background-attachment: fixed;
+        }
+        
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+        
+        .testimonial-info h4 {
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .testimonial-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-text {
+            color: #666;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        /* FAQ */
+        .faq {
+            background: linear-gradient(rgba(255,255,255,0.97), rgba(255,255,255,0.97)),
+                        url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920') center/cover;
+            background-attachment: fixed;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: var(--light);
+        }
+        
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+            color: #666;
+        }
+        
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+        
+        /* PARRAINAGE */
+        .referral {
+            background: linear-gradient(135deg, rgba(0,102,204,0.95) 0%, rgba(0,82,163,0.95) 100%),
+                        url('https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1920') center/cover;
+            color: white;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .referral::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+        }
+        
+        .referral-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .referral-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .referral-step {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        
+        .referral-step-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 3% auto;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 700px;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close:hover {
+            color: var(--dark);
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* FORMULAIRES */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* CONTENT ACCESS */
+        .access-locked {
+            background: #fff3cd;
+            border: 2px solid var(--warning);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .access-unlocked {
+            background: #d4edda;
+            border: 2px solid var(--success);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .resource-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .resource-list li {
+            padding: 1.2rem 1.5rem;
+            margin: 0.8rem 0;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .resource-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .resource-list .resource-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .resource-list .resource-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .resource-list .resource-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .resource-list .resource-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+        
+        .resource-list a {
+            color: white;
+            background: var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .resource-list a:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        /* WHATSAPP WIDGET */
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1500;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-btn {
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.7);
+        }
+        
+        /* CONTACT */
+        .contact {
+            background: linear-gradient(135deg, rgba(26,26,46,0.95) 0%, rgba(42,42,62,0.95) 100%),
+                        url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920') center/cover;
+            color: white;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0,102,204,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(0,217,255,0.1) 0%, transparent 50%);
+        }
+        
+        .contact-grid {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+        
+        /* FOOTER */
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+        }
+        
+        /* ANIMATIONS */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+    🎓 PROMO JANVIER : Étudiants exempts de frais d'inscription ! 
+    <span class="countdown" id="countdown"></span>
+</div>
+
+<!-- HEADER -->
+<header>
+    <nav>
+        <div class="logo-container">
+            <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#0066CC;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="45" fill="url(#logoGradient)"/>
+                <text x="50" y="70" font-size="55" font-weight="900" fill="white" text-anchor="middle" font-family="Playfair Display">K</text>
+            </svg>
+            <span class="logo-text">KOBLOGIX</span>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#formation">Formation</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><span class="online-badge">🌐 EN LIGNE</span></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <h1>L'Excellence en <span class="highlight">LaTeX</span><br>& Rédaction Professionnelle</h1>
+        <p class="hero-subtitle">Formations expertes • Services de rédaction • Documents scientifiques de qualité</p>
+        
+        <div class="hero-stats">
+            <div class="stat-box">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Clients satisfaits</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Taux de réussite</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Ans d'expérience</div>
+            </div>
+        </div>
+        
+        <div class="hero-buttons" style="display: flex; gap: 1.5rem; margin: 2rem 0; flex-wrap: wrap; justify-content: center;">
+            <button class="btn btn-primary" onclick="openModal('inscription')" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
+                🎓 S'inscrire maintenant
+            </button>
+            <a href="#formation" class="btn btn-secondary" style="font-size: 1.1rem; padding: 1rem 2.5rem; text-decoration: none;">
+                📚 Voir la formation
+            </a>
+            <a href="#services" class="btn btn-outline" style="font-size: 1.1rem; padding: 1rem 2.5rem; text-decoration: none; background: transparent; border: 2px solid white; color: white;">
+                💼 Nos services
+            </a>
+        </div>
+        
+        <div class="hero-cards">
+            <div class="hero-card">
+                <div class="hero-card-icon">📚</div>
+                <h3>Formations LaTeX</h3>
+                <p>Maîtrisez Overleaf en 5 jours</p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-icon">✍️</div>
+                <h3>Rédaction Pro</h3>
+                <p>Documents académiques & professionnels</p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-icon">🎓</div>
+                <h3>Garantie Qualité</h3>
+                <p>Expertise académique certifiée</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="section about" id="apropos">
+    <h2 class="section-title">À Propos de KOBLOGIX</h2>
+    <p class="section-subtitle">Votre partenaire de confiance pour l'excellence académique</p>
+    
+    <div class="about-content">
+        <div class="about-text">
+            <h3>Notre Mission</h3>
+            <p>Depuis 5 ans, KOBLOGIX accompagne étudiants, chercheurs et professionnels dans la création de documents scientifiques et académiques de haute qualité. Notre expertise en LaTeX et notre passion pour l'excellence nous permettent de transformer vos idées en documents professionnels impeccables.</p>
+            
+            <p>Nous croyons que chaque document mérite une attention particulière et une mise en forme irréprochable. C'est pourquoi nous combinons compétence technique et sens esthétique pour vous livrer des travaux qui font la différence.</p>
+            
+            <div class="about-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div>
+                        <strong>Expertise Technique</strong>
+                        <p>Maîtrise avancée de LaTeX/Overleaf</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div>
+                        <strong>Livraison Rapide</strong>
+                        <p>Respect des délais garantis</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💯</div>
+                    <div>
+                        <strong>Qualité Premium</strong>
+                        <p>Révisions illimitées jusqu'à satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <img src="assets/img/hero-bg.jpg.png" alt="Équipe KOBLOGIX" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+    <h2 class="section-title">Nos Services</h2>
+    <p class="section-subtitle">Une gamme complète de prestations professionnelles</p>
+    
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">📄</div>
+            <h3>Rapports Scientifiques</h3>
+            <p>Rédaction complète de rapports de recherche, stages, projets académiques avec mise en forme LaTeX professionnelle.</p>
+            <div class="service-price">
+                <strong>À partir de 5 000 FCFA</strong><br>
+                <small>Prix variable selon nombre de pages et complexité</small>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('rapports')">Commander</button>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">📝</div>
+            <h3>CV & Lettres de Motivation</h3>
+            <p>CV professionnels au format LaTeX, lettres de motivation personnalisées pour vos candidatures.</p>
+            <div class="service-price">
+                <strong>CV : 3 000 FCFA</strong><br>
+                <strong>Lettre : 2 000 FCFA</strong><br>
+                <strong>Pack : 4 500 FCFA</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('cv')">Commander</button>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Posters Scientifiques</h3>
+            <p>Design et création de posters pour conférences, soutenances, présentations académiques.</p>
+            <div class="service-price">
+                <strong>À partir de 8 000 FCFA</strong><br>
+                <small>Format A1 ou personnalisé</small>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('posters')">Commander</button>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Projets & Chronogrammes</h3>
+            <p>Rédaction de projets, création de chronogrammes, planning Gantt professionnels.</p>
+            <div class="service-price">
+                <strong>Projet : 10 000+ FCFA</strong><br>
+                <strong>Chronogramme : 4 000 FCFA</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('projets')">Commander</button>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">📖</div>
+            <h3>Mémoires & Thèses</h3>
+            <p>Mise en forme complète de mémoires et thèses selon normes académiques, correction typographique.</p>
+            <div class="service-price">
+                <strong>À partir de 20 000 FCFA</strong><br>
+                <small>Devis personnalisé</small>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('memoires')">Commander</button>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">📈</div>
+            <h3>Présentations Beamer</h3>
+            <p>Création de présentations professionnelles avec LaTeX Beamer pour vos soutenances.</p>
+            <div class="service-price">
+                <strong>À partir de 6 000 FCFA</strong><br>
+                <small>10-30 slides</small>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('presentations')">Commander</button>
+        </div>
+    </div>
+</section>
+
+<!-- FORMATION SESSIONS -->
+<section class="section formation" id="formation">
+    <h2 class="section-title">Formation Overleaf (LaTeX)</h2>
+    <p class="section-subtitle">Prochaines sessions - 5 jours intensifs - 15 000 FCFA</p>
+    
+    <div class="sessions-grid">
+        <div class="session-card">
+            <span class="session-badge badge-promo">🎓 PROMO ÉTUDIANTS</span>
+            <h4>Session 1</h4>
+            <div class="session-info">
+                <div>📅 <strong>Dates :</strong> 26-30 Décembre 2025</div>
+                <div>⏰ <strong>Horaire :</strong> Communiqué lors de l'inscription</div>
+                <div>🌐 <strong>Format :</strong> 100% En ligne</div>
+            </div>
+            <div class="places-counter">
+                <div class="places-number" id="places-session1">15</div>
+                <div>places restantes</div>
+            </div>
+            <div class="session-price">15 000 FCFA</div>
+            <button class="btn btn-success" onclick="reserveSession('session1', '26-30 Décembre 2025')">Réserver ma place</button>
+        </div>
+        
+        <div class="session-card">
+            <span class="session-badge badge-soon">Dates à venir</span>
+            <h4>Session 2</h4>
+            <div class="session-info">
+                <div>📅 <strong>Dates :</strong> 2026 (à confirmer)</div>
+                <div>⏰ <strong>Horaire :</strong> Communiqué lors de l'inscription</div>
+                <div>🌐 <strong>Format :</strong> 100% En ligne</div>
+            </div>
+            <div class="places-counter">
+                <div class="places-number" id="places-session2">15</div>
+                <div>places disponibles</div>
+            </div>
+            <div class="session-price">15 000 FCFA</div>
+            <button class="btn btn-secondary" onclick="preRegisterSession('session2', '2026')">Pré-inscription</button>
+        </div>
+        
+        <div class="session-card">
+            <span class="session-badge badge-soon">Dates à venir</span>
+            <h4>Session 3</h4>
+            <div class="session-info">
+                <div>📅 <strong>Dates :</strong> 2026 (à confirmer)</div>
+                <div>⏰ <strong>Horaire :</strong> Communiqué lors de l'inscription</div>
+                <div>🌐 <strong>Format :</strong> 100% En ligne</div>
+            </div>
+            <div class="places-counter">
+                <div class="places-number" id="places-session3">15</div>
+                <div>places disponibles</div>
+            </div>
+            <div class="session-price">15 000 FCFA</div>
+            <button class="btn btn-secondary" onclick="preRegisterSession('session3', '2026')">Pré-inscription</button>
+        </div>
+        
+        <div class="session-card">
+            <span class="session-badge badge-soon">Dates à venir</span>
+            <h4>Session 4</h4>
+            <div class="session-info">
+                <div>📅 <strong>Dates :</strong> 2026 (à confirmer)</div>
+                <div>⏰ <strong>Horaire :</strong> Communiqué lors de l'inscription</div>
+                <div>🌐 <strong>Format :</strong> 100% En ligne</div>
+            </div>
+            <div class="places-counter">
+                <div class="places-number" id="places-session4">15</div>
+                <div>places disponibles</div>
+            </div>
+            <div class="session-price">15 000 FCFA</div>
+            <button class="btn btn-secondary" onclick="preRegisterSession('session4', '2026')">Pré-inscription</button>
+        </div>
+    </div>
+    
+    <!-- Programme détaillé -->
+    <div style="max-width: 1200px; margin: 4rem auto;">
+        <h3 style="text-align: center; font-size: 2rem; margin-bottom: 2rem;">Programme des 5 Jours</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+            <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary);">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">🚀 Jour 1</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ Introduction LaTeX</li>
+                    <li>✓ Installation Overleaf</li>
+                    <li>✓ Premier document</li>
+                    <li>✓ Structure de base</li>
+                </ul>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary);">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">✏️ Jour 2</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ Formatage texte</li>
+                    <li>✓ Équations mathématiques</li>
+                    <li>✓ Tableaux</li>
+                    <li>✓ Packages essentiels</li>
+                </ul>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary);">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">📑 Jour 3</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ Documents longs</li>
+                    <li>✓ Table des matières</li>
+                    <li>✓ Bibliographie</li>
+                    <li>✓ Références</li>
+                </ul>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary);">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">🎨 Jour 4</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ Graphiques TikZ</li>
+                    <li>✓ Présentations Beamer</li>
+                    <li>✓ Design avancé</li>
+                    <li>✓ Personnalisation</li>
+                </ul>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary);">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">🤖 Jour 5</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ IA et LaTeX</li>
+                    <li>✓ Automatisation</li>
+                    <li>✓ Git et GitHub</li>
+                    <li>✓ Projet final</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ACCÈS RESSOURCES -->
+    <div style="max-width: 900px; margin: 4rem auto;">
+        <h3 style="text-align: center; margin-bottom: 2rem; font-size: 2rem;">Accès aux Ressources</h3>
+        
+        <!-- Étape 1: Documents d'inscription -->
+        <div id="docs-locked" class="access-locked">
+            <h3>📋 Étape 1 : Documents d'Inscription</h3>
+            <p>Inscrivez-vous pour débloquer le contrat et la fiche d'inscription</p>
+            <button class="btn btn-primary" onclick="openModal('inscription')">S'inscrire</button>
+        </div>
+        
+        <div id="docs-unlocked" style="display: none;" class="access-unlocked">
+            <h3>✅ Documents d'Inscription Débloqués</h3>
+            <ul class="resource-list">
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">📄</span>
+                        <div>
+                            <div class="resource-title">Contrat de Formation</div>
+                            <div class="resource-desc">4 pages • PDF • Conditions et termes</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Contrat.pdf" download>Télécharger</a>
+                </li>
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">📝</span>
+                        <div>
+                            <div class="resource-title">Fiche d'Inscription</div>
+                            <div class="resource-desc">3 pages • PDF • Formulaire détaillé</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Fiche d'inscription.pdf" download>Télécharger</a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Étape 2: Contenu de formation -->
+        <div id="content-locked" class="access-locked" style="margin-top: 2rem;">
+            <h3>📚 Étape 2 : Contenu de Formation</h3>
+            <p>Payez les frais de formation (15 000 FCFA) pour débloquer tous les supports de cours</p>
+            <button class="btn btn-primary" onclick="openModal('paiement-formation')">Payer la Formation</button>
+        </div>
+        
+        <div id="content-unlocked" style="display: none;" class="access-unlocked">
+            <h3>✅ Contenu de Formation Débloqué</h3>
+            <p style="margin-bottom: 1.5rem;">Accédez à toutes les ressources pédagogiques :</p>
+            <ul class="resource-list">
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">🚀</span>
+                        <div>
+                            <div class="resource-title">Jour 1 - Démarrage</div>
+                            <div class="resource-desc">Introduction LaTeX • Installation Overleaf • Premier document</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Jour 1/" target="_blank">Accéder</a>
+                </li>
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">✏️</span>
+                        <div>
+                            <div class="resource-title">Jour 2 - Formatage Avancé</div>
+                            <div class="resource-desc">Texte • Équations mathématiques • Tableaux</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Jour 2/" target="_blank">Accéder</a>
+                </li>
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">📑</span>
+                        <div>
+                            <div class="resource-title">Jour 3 - Documents Longs</div>
+                            <div class="resource-desc">Table des matières • Bibliographie • Références</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Jour 3/" target="_blank">Accéder</a>
+                </li>
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">🎨</span>
+                        <div>
+                            <div class="resource-title">Jour 4 - Design & Graphiques</div>
+                            <div class="resource-desc">TikZ • Beamer • Personnalisation avancée</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Jour 4/" target="_blank">Accéder</a>
+                </li>
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">🤖</span>
+                        <div>
+                            <div class="resource-title">Jour 5 - Automatisation & IA</div>
+                            <div class="resource-desc">Intelligence Artificielle • Git/GitHub • Projet final</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Jour 5/" target="_blank">Accéder</a>
+                </li>
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">📥</span>
+                        <div>
+                            <div class="resource-title">Guide d'Installation Overleaf</div>
+                            <div class="resource-desc">Tutoriel pas à pas • Capture d'écran • Configuration</div>
+                        </div>
+                    </div>
+                    <a href="assets/docs/Guide_Installation_Overleaf.pdf" download>Télécharger</a>
+                </li>
+                <li>
+                    <div class="resource-content">
+                        <span class="resource-icon">💬</span>
+                        <div>
+                            <div class="resource-title">Groupe WhatsApp Formation</div>
+                            <div class="resource-desc">Support en direct • Entraide • Ressources bonus</div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/22898286541" target="_blank">Rejoindre</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio" id="portfolio">
+    <h2 class="section-title" style="color: white;">Portfolio</h2>
+    <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Exemples de nos réalisations</p>
+    
+    <div class="portfolio-grid">
+        <div class="portfolio-item">
+            <img src="assets/img/modèle rapport.jpg" alt="Rapport scientifique">
+            <div class="portfolio-overlay">
+                <h4>Rapport de Recherche</h4>
+                <p>Master en Physique - 85 pages</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item">
+            <img src="assets/img/modèle Cv.jpg" alt="CV professionnel">
+            <div class="portfolio-overlay">
+                <h4>CV LaTeX Premium</h4>
+                <p>Ingénieur Data Science</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item">
+            <img src="assets/img/modèle poster scientifique.jpg" alt="Poster scientifique">
+            <div class="portfolio-overlay">
+                <h4>Poster Scientifique</h4>
+                <p>Conférence Internationale A0</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item">
+            <img src="assets/img/modèle présentation.jpg" alt="Présentation">
+            <div class="portfolio-overlay">
+                <h4>Présentation Beamer</h4>
+                <p>Soutenance de thèse - 45 slides</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item">
+            <img src="assets/img/modèle mémoire.jpg" alt="Mémoire">
+            <div class="portfolio-overlay">
+                <h4>Mémoire de Master</h4>
+                <p>Sciences Économiques - 120 pages</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item">
+            <img src="assets/img/modèle chronogramme.jpg" alt="Chronogramme">
+            <div class="portfolio-overlay">
+                <h4>Chronogramme Gantt</h4>
+                <p>Projet 18 mois - Format professionnel</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="section testimonials" id="temoignages">
+    <h2 class="section-title">Témoignages</h2>
+    <p class="section-subtitle">Ce que disent nos clients</p>
+    
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">AK</div>
+                <div class="testimonial-info">
+                    <h4>Amavi Kouadio</h4>
+                    <p>Étudiant en Master Informatique</p>
+                </div>
+            </div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"La formation Overleaf m'a permis de rédiger mon mémoire de manière professionnelle. Les formateurs sont très compétents et disponibles. Je recommande vivement !"</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">SE</div>
+                <div class="testimonial-info">
+                    <h4>Sophie Eklou</h4>
+                    <p>Chercheur en Biologie</p>
+                </div>
+            </div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"Service de rédaction impeccable ! Mon article scientifique a été mis en forme rapidement et avec une grande attention aux détails. Prix très abordables."</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">KM</div>
+                <div class="testimonial-info">
+                    <h4>Koffi Mensah</h4>
+                    <p>Doctorant en Mathématiques</p>
+                </div>
+            </div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"Excellent ! KOBLOGIX a transformé ma thèse de 200 pages en un document d'une beauté exceptionnelle. L'équipe maîtrise parfaitement LaTeX."</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">FA</div>
+                <div class="testimonial-info">
+                    <h4>Fatima Abdoulaye</h4>
+                    <p>Étudiante en Droit</p>
+                </div>
+            </div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"Mon CV et ma lettre de motivation ont été refaits de manière professionnelle. J'ai obtenu 3 entretiens en 2 semaines ! Merci KOBLOGIX."</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">TA</div>
+                <div class="testimonial-info">
+                    <h4>Thomas Agbéko</h4>
+                    <p>Ingénieur Génie Civil</p>
+                </div>
+            </div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"Formation très complète et pratique. En 5 jours, j'ai acquis les compétences nécessaires pour créer tous mes documents professionnels."</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">EA</div>
+                <div class="testimonial-info">
+                    <h4>Elise Akoété</h4>
+                    <p>Enseignante-Chercheur</p>
+                </div>
+            </div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"Le poster pour ma conférence internationale était magnifique. Design moderne et professionnel. J'ai reçu beaucoup de compliments !"</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+    <h2 class="section-title">Questions Fréquentes</h2>
+    <p class="section-subtitle">Tout ce que vous devez savoir</p>
+    
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Quels sont les délais de livraison ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Les délais varient selon le type de document : CV (1-2 jours), Rapports courts (3-5 jours), Mémoires (10-15 jours). Nous respectons toujours les délais convenus et offrons un service express sur demande.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Quels modes de paiement acceptez-vous ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Nous acceptons T-Money (+228 92 10 16 04), Flooz (+228 98 28 65 41) et les espèces en main propre sur rendez-vous à Lomé.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Comment se déroule la formation Overleaf ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                La formation dure 5 jours (15 heures au total, à raison de 3h par jour) en 100% en ligne via visioconférence. Vous recevez tous les supports de cours, exercices pratiques et un suivi personnalisé. Les horaires sont communiqués lors de l'inscription.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Proposez-vous des révisions gratuites ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Oui ! Nous offrons 2 révisions gratuites pour tous nos services. Votre satisfaction est notre priorité. Des révisions supplémentaires sont possibles moyennant un petit supplément.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Puis-je annuler ma réservation ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Oui. Plus de 15 jours avant : remboursement 100%. Entre 15 et 7 jours : 50%. Moins de 7 jours : aucun remboursement. Vous pouvez également reporter votre inscription sur une autre session.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Quel format de fichier recevrai-je ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Vous recevrez le document final en PDF ainsi que le fichier source LaTeX (.tex). Pour les posters et présentations, nous fournissons également les versions haute résolution pour impression.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>La promo étudiants est-elle toujours valable ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Oui, jusqu'au 31 janvier 2025 ! Les étudiants sont exempts des frais d'inscription (2 000 FCFA économisés). Il suffit de présenter votre carte d'étudiant lors de l'inscription.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Combien de places sont disponibles par session ?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Chaque session est limitée à 15 participants maximum pour garantir un suivi personnalisé et une qualité d'enseignement optimale. Les places sont attribuées par ordre d'inscription.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PARRAINAGE -->
+<section class="section referral" id="parrainage">
+    <div class="referral-content">
+        <h2 class="section-title" style="color: white;">Programme de Parrainage</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Gagnez 2 000 FCFA par ami parrainé !</p>
+        
+        <div class="referral-steps">
+            <div class="referral-step">
+                <div class="referral-step-number">1</div>
+                <h3>Parrainez</h3>
+                <p>Invitez vos amis à s'inscrire à une formation ou commander un service</p>
+            </div>
+            
+            <div class="referral-step">
+                <div class="referral-step-number">2</div>
+                <h3>Votre ami bénéficie</h3>
+                <p>Il reçoit 1 000 FCFA de réduction sur sa première commande</p>
+            </div>
+            
+            <div class="referral-step">
+                <div class="referral-step-number">3</div>
+                <h3>Vous gagnez</h3>
+                <p>Recevez 2 000 FCFA dès que votre filleul finalise son paiement</p>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" onclick="openModal('parrainage')" style="margin-top: 2rem; font-size: 1.2rem; padding: 1.2rem 3rem;">Parrainer un ami</button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+    <h2 class="section-title" style="color: white;">Contactez-nous</h2>
+    <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Nous sommes à votre écoute 7j/7</p>
+    
+    <div class="contact-grid">
+        <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <h4>WhatsApp / Flooz</h4>
+            <a href="https://wa.me/22898286541" target="_blank">+228 98 28 65 41</a>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Réponse rapide garantie</p>
+        </div>
+        
+        <div class="contact-item">
+            <div class="contact-icon">💳</div>
+            <h4>T-Money</h4>
+            <span>+228 92 10 16 04</span>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Paiement mobile</p>
+        </div>
+        
+        <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <h4>Email</h4>
+            <a href="mailto:Koblogixofficiel@gmail.com">Koblogixofficiel@gmail.com</a>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Réponse sous 24h</p>
+        </div>
+        
+        <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <h4>Localisation</h4>
+            <span>Lomé, Togo</span>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Rendez-vous sur demande</p>
+        </div>
+    </div>
+    
+    <div style="max-width: 600px; margin: 3rem auto; text-align: center;">
+        <h3 style="margin-bottom: 1rem;">Demander un devis personnalisé</h3>
+        <button class="btn btn-primary" onclick="openModal('devis')" style="font-size: 1.1rem;">Obtenir un devis gratuit</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>KOBLOGIX</h3>
+            <p>Centre de formation et de services professionnels en LaTeX et rédaction académique.</p>
+            <p style="margin-top: 1rem;"><strong>L'Excellence Technique à Portée de Clic</strong></p>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Liens Rapides</h3>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Services</h3>
+            <ul>
+                <li><a href="#services">Rapports Scientifiques</a></li>
+                <li><a href="#services">CV & Lettres</a></li>
+                <li><a href="#services">Posters</a></li>
+                <li><a href="#services">Mémoires & Thèses</a></li>
+                <li><a href="#formation">Formation LaTeX</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <ul>
+                <li>📱 +228 98 28 65 41</li>
+                <li>💳 +228 92 10 16 04</li>
+                <li>📧 Koblogixofficiel@gmail.com</li>
+                <li>📍 Lomé, Togo</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025 Koblogix. Tous droits réservés.</p>
+        <p style="margin-top: 0.5rem;">Conçu avec ❤️ pour l'excellence académique</p>
+    </div>
+</footer>
+
+<!-- WHATSAPP WIDGET -->
+<a href="https://wa.me/22898286541?text=Bonjour, j'ai besoin d'informations sur vos services" class="whatsapp-widget" target="_blank">
+    <div class="whatsapp-btn">💬</div>
+</a>
+
+<!-- MODALS -->
+
+<!-- Modal Inscription -->
+<div id="modal-inscription" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('inscription')">&times;</span>
+        <h2 class="modal-title">Inscription à la Formation</h2>
+        
+        <form id="inscriptionForm">
+            <div class="form-group">
+                <label>Nom complet *</label>
+                <input type="text" required placeholder="Votre nom et prénom">
+            </div>
+            
+            <div class="form-group">
+                <label>Téléphone *</label>
+                <input type="tel" required placeholder="+228 XX XX XX XX">
+            </div>
+            
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" required placeholder="votre@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label>Statut *</label>
+                <select id="statut" onchange="checkStudentStatus()">
+                    <option value="">Sélectionner</option>
+                    <option value="etudiant">Étudiant</option>
+                    <option value="employe">Employé</option>
+                    <option value="independant">Indépendant</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+            
+            <div id="studentPromo" style="display: none; background: #d4edda; padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                <strong>🎓 Promo Étudiants Active !</strong><br>
+                Vous êtes exempt des frais d'inscription (2 000 FCFA économisés)
+            </div>
+            
+            <div class="form-group">
+                <label>Session souhaitée *</label>
+                <select required>
+                    <option value="">Sélectionner</option>
+                    <option value="session1">Session 1 - 26-30 Décembre 2025 ✅</option>
+                    <option value="session2">Session 2 - 2026 (dates à confirmer)</option>
+                    <option value="session3">Session 3 - 2026 (dates à confirmer)</option>
+                    <option value="session4">Session 4 - 2026 (dates à confirmer)</option>
+                </select>
+            </div>
+            
+            <button type="button" class="btn btn-success" onclick="submitInscription()" style="width: 100%; margin-top: 1rem;">Valider l'inscription</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Paiement Formation -->
+<div id="modal-paiement-formation" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('paiement-formation')">&times;</span>
+        <h2 class="modal-title">Payer la Formation - 15 000 FCFA</h2>
+        
+        <div style="background: #fff3cd; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+            <strong>⚠️ Important :</strong> Après paiement, envoyez la preuve sur WhatsApp pour débloquer immédiatement vos ressources.
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem;">
+            <h4>📱 T-Money</h4>
+            <p>*145# → Envoi d'argent</p>
+            <p><strong>+228 92 10 16 04</strong></p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Montant: 15 000 FCFA</p>
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem;">
+            <h4>💳 Flooz</h4>
+            <p>*155# → Transfert d'argent</p>
+            <p><strong>+228 98 28 65 41</strong></p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Montant: 15 000 FCFA</p>
+        </div>
+        
+        <a href="https://wa.me/22898286541?text=Bonjour, j'ai payé 15000 FCFA pour la formation Overleaf" class="btn btn-success" target="_blank" style="width: 100%; margin-bottom: 1rem;">Confirmer le paiement sur WhatsApp</a>
+        
+        <!-- Bouton de simulation pour démonstration -->
+        <button class="btn btn-secondary" onclick="unlockContent()" style="width: 100%;">🔓 Simuler déblocage (DEMO)</button>
+    </div>
+</div>
+
+<!-- Modal Devis -->
+<div id="modal-devis" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('devis')">&times;</span>
+        <h2 class="modal-title">Demander un Devis Gratuit</h2>
+        
+        <form>
+            <div class="form-group">
+                <label>Type de service *</label>
+                <select required>
+                    <option value="">Sélectionner</option>
+                    <option value="rapport">Rapport Scientifique</option>
+                    <option value="cv">CV & Lettre de Motivation</option>
+                    <option value="poster">Poster Scientifique</option>
+                    <option value="projet">Projet & Chronogramme</option>
+                    <option value="memoire">Mémoire / Thèse</option>
+                    <option value="presentation">Présentation Beamer</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Nombre de pages (estimation)</label>
+                <input type="number" placeholder="Ex: 50">
+            </div>
+            
+            <div class="form-group">
+                <label>Délai souhaité</label>
+                <input type="text" placeholder="Ex: 1 semaine">
+            </div>
+            
+            <div class="form-group">
+                <label>Détails du projet *</label>
+                <textarea rows="4" required placeholder="Décrivez votre besoin..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Nom *</label>
+                <input type="text" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Téléphone / WhatsApp *</label>
+                <input type="tel" required>
+            </div>
+            
+            <button type="button" class="btn btn-primary" onclick="sendDevis()" style="width: 100%;">Envoyer la demande</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Parrainage -->
+<div id="modal-parrainage" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('parrainage')">&times;</span>
+        <h2 class="modal-title">Programme de Parrainage</h2>
+        
+        <div style="background: #d4edda; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+            <h4>💰 Gagnez 2 000 FCFA par ami parrainé !</h4>
+            <p style="margin-top: 0.5rem;">Votre filleul bénéficie aussi de 1 000 FCFA de réduction.</p>
+        </div>
+        
+        <form>
+            <div class="form-group">
+                <label>Votre nom *</label>
+                <input type="text" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Votre téléphone *</label>
+                <input type="tel" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Nom de votre ami *</label>
+                <input type="text" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Téléphone de votre ami *</label>
+                <input type="tel" required>
+            </div>
+            
+            <button type="button" class="btn btn-success" onclick="submitParrainage()" style="width: 100%;">Parrainer maintenant</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modals Services (rapports, cv, posters, etc.) -->
+<div id="modal-rapports" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('rapports')">&times;</span>
+        <h2 class="modal-title">Commander un Rapport</h2>
+        <div style="line-height: 1.8;">
+            <p><strong>Documents requis :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Plan détaillé ou table des matières</li>
+                <li>Données/résultats à inclure</li>
+                <li>Instructions spécifiques de format</li>
+                <li>Bibliographie (si applicable)</li>
+            </ul>
+            <p style="margin-top: 1.5rem;"><strong>Délai :</strong> 3-7 jours selon volume</p>
+            <p><strong>Tarif :</strong> À partir de 5 000 FCFA</p>
+        </div>
+        <a href="https://wa.me/22898286541?text=Bonjour, je souhaite commander un rapport" class="btn btn-success" target="_blank" style="width: 100%; margin-top: 1.5rem;">Commander sur WhatsApp</a>
+    </div>
+</div>
+
+<div id="modal-cv" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('cv')">&times;</span>
+        <h2 class="modal-title">CV & Lettre de Motivation</h2>
+        <div style="line-height: 1.8;">
+            <p><strong>Informations requises :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Informations personnelles</li>
+                <li>Parcours académique</li>
+                <li>Expériences professionnelles</li>
+                <li>Compétences et langues</li>
+                <li>Photo (optionnel)</li>
+            </ul>
+            <p style="margin-top: 1.5rem;"><strong>Tarifs :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>CV: 3 000 FCFA</li>
+                <li>Lettre: 2 000 FCFA</li>
+                <li>Pack CV + Lettre: 4 500 FCFA</li>
+            </ul>
+        </div>
+        <a href="https://wa.me/22898286541?text=Bonjour, je souhaite commander un CV" class="btn btn-success" target="_blank" style="width: 100%; margin-top: 1.5rem;">Commander sur WhatsApp</a>
+    </div>
+</div>
+
+<div id="modal-posters" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('posters')">&times;</span>
+        <h2 class="modal-title">Poster Scientifique</h2>
+        <div style="line-height: 1.8;">
+            <p><strong>Éléments à fournir :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Contenu textuel complet</li>
+                <li>Graphiques/images (haute résolution)</li>
+                <li>Logo institution</li>
+                <li>Format souhaité (A0/A1)</li>
+            </ul>
+            <p style="margin-top: 1.5rem;"><strong>Tarifs :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Format A1: 8 000 FCFA</li>
+                <li>Format A0: 12 000 FCFA</li>
+            </ul>
+        </div>
+        <a href="https://wa.me/22898286541?text=Bonjour, je souhaite commander un poster" class="btn btn-success" target="_blank" style="width: 100%; margin-top: 1.5rem;">Commander sur WhatsApp</a>
+    </div>
+</div>
+
+<div id="modal-projets" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('projets')">&times;</span>
+        <h2 class="modal-title">Projets & Chronogrammes</h2>
+        <div style="line-height: 1.8;">
+            <p><strong>Pour rédaction de projet :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Idée/thème du projet</li>
+                <li>Objectifs</li>
+                <li>Méthodologie</li>
+                <li>Budget estimatif</li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Pour chronogramme :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Liste des activités</li>
+                <li>Durée de chaque activité</li>
+                <li>Dépendances entre tâches</li>
+            </ul>
+        </div>
+        <a href="https://wa.me/22898286541?text=Bonjour, je souhaite commander un projet/chronogramme" class="btn btn-success" target="_blank" style="width: 100%; margin-top: 1.5rem;">Commander sur WhatsApp</a>
+    </div>
+</div>
+
+<div id="modal-memoires" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('memoires')">&times;</span>
+        <h2 class="modal-title">Mémoires & Thèses</h2>
+        <div style="line-height: 1.8;">
+            <p><strong>Services disponibles :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Mise en forme: 20 000 FCFA</li>
+                <li>Rédaction partielle: 35 000 FCFA</li>
+                <li>Rédaction complète: Sur devis</li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Documents requis :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Document brut ou notes</li>
+                <li>Consignes de l'établissement</li>
+                <li>Données de recherche</li>
+            </ul>
+        </div>
+        <a href="https://wa.me/22898286541?text=Bonjour, je souhaite un devis pour mémoire/thèse" class="btn btn-success" target="_blank" style="width: 100%; margin-top: 1.5rem;">Demander un Devis</a>
+    </div>
+</div>
+
+<div id="modal-presentations" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('presentations')">&times;</span>
+        <h2 class="modal-title">Présentations Beamer</h2>
+        <div style="line-height: 1.8;">
+            <p><strong>À fournir :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Contenu de la présentation</li>
+                <li>Images/graphiques</li>
+                <li>Nombre de slides</li>
+                <li>Thème/couleurs</li>
+            </ul>
+            <p style="margin-top: 1.5rem;"><strong>Tarifs :</strong></p>
+            <ul style="margin-left: 1.5rem;">
+                <li>10-15 slides: 6 000 FCFA</li>
+                <li>16-30 slides: 10 000 FCFA</li>
+                <li>31-50 slides: 15 000 FCFA</li>
+            </ul>
+        </div>
+        <a href="https://wa.me/22898286541?text=Bonjour, je souhaite commander une présentation Beamer" class="btn btn-success" target="_blank" style="width: 100%; margin-top: 1.5rem;">Commander sur WhatsApp</a>
+    </div>
+</div>
+
+<script>
+    // Système de gestion des places
+    const sessions = {
+        session1: { places: 15, max: 15 },
+        session2: { places: 15, max: 15 },
+        session3: { places: 15, max: 15 },
+        session4: { places: 15, max: 15 }
+    };
+    
+    // Charger les places depuis localStorage
+    function loadPlaces() {
+        const saved = localStorage.getItem('koblogix_sessions');
+        if (saved) {
+            const data = JSON.parse(saved);
+            Object.assign(sessions, data);
+            updatePlacesDisplay();
+        }
+    }
+    
+    // Sauvegarder les places
+    function savePlaces() {
+        localStorage.setItem('koblogix_sessions', JSON.stringify(sessions));
+    }
+    
+    // Mettre à jour l'affichage
+    function updatePlacesDisplay() {
+        Object.keys(sessions).forEach(sessionId => {
+            const elem = document.getElementById(`places-${sessionId}`);
+            if (elem) {
+                elem.textContent = sessions[sessionId].places;
+                
+                // Changer le badge si complet
+                const card = elem.closest('.session-card');
+                const badge = card.querySelector('.session-badge');
+                const btn = card.querySelector('.btn');
+                
+                if (sessions[sessionId].places === 0) {
+                    badge.textContent = 'Complet';
+                    badge.className = 'session-badge badge-full';
+                    btn.textContent = 'Liste d\'attente';
+                    btn.className = 'btn btn-secondary';
+                }
+            }
+        });
+    }
+    
+    // Réserver une place
+    function reserveSession(sessionId, dates) {
+        if (sessions[sessionId].places > 0) {
+            const message = `Bonjour, je souhaite réserver ma place pour la formation Overleaf - ${dates}. Montant: 15 000 FCFA`;
+            window.open(`https://wa.me/22898286541?text=${encodeURIComponent(message)}`, '_blank');
+            
+            // Note: Dans un vrai système, la place serait réservée après confirmation du paiement
+            alert('⚠️ Votre place sera confirmée après réception du paiement. Envoyez la preuve sur WhatsApp.');
+        } else {
+            openModal('liste-attente');
+        }
+    }
+    
+    // Pré-inscription pour sessions à dates indéterminées
+    function preRegisterSession(sessionId, periode) {
+        const message = `Bonjour, je souhaite m'inscrire sur la liste de pré-inscription pour la formation Overleaf - ${periode}. Merci de me contacter dès que les dates seront fixées.`;
+        window.open(`https://wa.me/22898286541?text=${encodeURIComponent(message)}`, '_blank');
+        
+        alert('✅ Merci pour votre intérêt ! Nous vous contacterons dès que les dates seront confirmées.');
+    }
+    
+    // Soumettre l'inscription
+    function submitInscription() {
+        // Validation basique
+        const form = document.getElementById('inscriptionForm');
+        if (!form.checkValidity()) {
+            alert('Veuillez remplir tous les champs requis');
+            return;
+        }
+        
+        // Débloquer les documents
+        document.getElementById('docs-locked').style.display = 'none';
+        document.getElementById('docs-unlocked').style.display = 'block';
+        
+        localStorage.setItem('koblogix_inscrit', 'true');
+        
+        closeModal('inscription');
+        alert('✅ Inscription réussie ! Vous pouvez maintenant télécharger vos documents.');
+        
+        // Rediriger vers WhatsApp pour finaliser
+        setTimeout(() => {
+            window.open('https://wa.me/22898286541?text=Bonjour, je viens de remplir le formulaire d\'inscription pour la formation Overleaf', '_blank');
+        }, 1000);
+    }
+    
+    // Vérifier statut étudiant
+    function checkStudentStatus() {
+        const statut = document.getElementById('statut').value;
+        const promoDiv = document.getElementById('studentPromo');
+        
+        if (statut === 'etudiant') {
+            promoDiv.style.display = 'block';
+        } else {
+            promoDiv.style.display = 'none';
+        }
+    }
+    
+    // Débloquer le contenu
+    function unlockContent() {
+        document.getElementById('content-locked').style.display = 'none';
+        document.getElementById('content-unlocked').style.display = 'block';
+        
+        localStorage.setItem('koblogix_formation_paid', 'true');
+        
+        closeModal('paiement-formation');
+        alert('✅ Contenu débloqué avec succès ! Vous avez maintenant accès à toutes les ressources de formation.');
+    }
+    
+    // Gestion des modals
+    function openModal(modalId) {
+        document.getElementById('modal-' + modalId).style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal(modalId) {
+        document.getElementById('modal-' + modalId).style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    // Toggle FAQ
+    function toggleFAQ(element) {
+        const answer = element.nextElementSibling;
+        const icon = element.querySelector('.faq-icon');
+        
+        answer.classList.toggle('active');
+        icon.textContent = answer.classList.contains('active') ? '−' : '+';
+    }
+    
+    // Menu mobile
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    }
+    
+    // Envoyer le devis
+    function sendDevis() {
+        alert('✅ Votre demande de devis a été envoyée ! Nous vous contacterons sous 24h.');
+        closeModal('devis');
+        
+        setTimeout(() => {
+            window.open('https://wa.me/22898286541?text=Bonjour, je viens de soumettre une demande de devis', '_blank');
+        }, 500);
+    }
+    
+    // Soumettre le parrainage
+    function submitParrainage() {
+        alert('✅ Parrainage enregistré ! Nous contacterons votre ami et vous tiendrons informé.');
+        closeModal('parrainage');
+        
+        setTimeout(() => {
+            window.open('https://wa.me/22898286541?text=Bonjour, je viens de parrainer un ami', '_blank');
+        }, 500);
+    }
+    
+    // Countdown promo
+    function updateCountdown() {
+        const endDate = new Date('2025-01-31T23:59:59');
+        const now = new Date();
+        const diff = endDate - now;
+        
+        if (diff > 0) {
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            document.getElementById('countdown').textContent = `Il reste ${days}j ${hours}h`;
+        } else {
+            document.querySelector('.promo-banner').style.display = 'none';
+        }
+    }
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    
+    // Initialisation au chargement
+    window.addEventListener('load', function() {
+        loadPlaces();
+        updateCountdown();
+        setInterval(updateCountdown, 60000); // Update chaque minute
+        
+        // Vérifier si déjà inscrit
+        if (localStorage.getItem('koblogix_inscrit') === 'true') {
+            document.getElementById('docs-locked').style.display = 'none';
+            document.getElementById('docs-unlocked').style.display = 'block';
+        }
+        
+        // Vérifier si formation payée
+        if (localStorage.getItem('koblogix_formation_paid') === 'true') {
+            document.getElementById('content-locked').style.display = 'none';
+            document.getElementById('content-unlocked').style.display = 'block';
+        }
+    });
+</script>
+
+</body>
+</html>
